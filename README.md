@@ -44,6 +44,8 @@ dotnet publish src/Jellyfin.Plugin.TzevaAdom -c Release -o out
 
 Copy `out/Jellyfin.Plugin.TzevaAdom.dll` into a folder such as `plugins/TzevaAdom_0.1.0.0/` in Jellyfin's config folder and restart Jellyfin. Releases are made by pushing a `v*` tag; the release workflow builds the zip and adds it to `manifest.json`.
 
+`tests/e2e/run.sh` tests the plugin end to end in a fresh Jellyfin container: install, detector, detection and the web-app alerts. See [tests/e2e/README.md](tests/e2e/README.md).
+
 `tools/DetectorProbe` runs the detector on a raw 16 kHz mono float file, to check a new platform or model version.
 
 ## Features (v1 design)
