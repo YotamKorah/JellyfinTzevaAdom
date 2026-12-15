@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>TzevaAdom</title>
+</head>
+<body>
+<div id="TzevaAdomConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-select,emby-checkbox">
+    <div data-role="content">
+        <div class="content-primary">
+            <h2>TzevaAdom (צבע אדום)</h2>
+
+            <div class="verticalSection">
+                <h3>Status</h3>
+                <div id="taDetectorBanner" style="display:none;padding:1em;margin-bottom:1em;border-radius:.3em;background:#7a1f1f;color:#fff">
+                    <span id="taDetectorMsg">Detector not installed. No analysis runs until it is installed.</span>
+                    <button is="emby-button" type="button" id="taInstall" class="raised button-submit" style="margin-inline-start:1em"><span>Install</span></button>
+                </div>
+                <div id="taStatus">Loading…</div>
+                <div id="taItems" style="margin-top:1em"></div>
+            </div>
+
+            <form id="TzevaAdomConfigForm">
+                <div class="verticalSection">
+                    <h3>Analysis</h3>
+                    <div class="checkboxContainer" id="taLibraries"></div>
+                    <div class="fieldDescription">Movies and episodes in these libraries are analysed. None ticked means all.</div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="number" id="taThreshold" step="0.01" min="0.05" max="0.95" label="Detection threshold (lower finds more sirens)">
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="number" id="taThreads" min="1" max="16" label="ffmpeg threads">
+                    </div>
+                    <div class="checkboxContainer">
+                        <label><input is="emby-checkbox" type="checkbox" id="taTagEnabled"><span>Tag items that contain sirens</span></label>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="text" id="taTagText" label="Tag text">
+                    </div>
+                </div>
+
+                <div class="verticalSection">
+                    <h3>Alerts per user</h3>
+                    <div class="fieldDescription">Alerts during playback currently work in the web app and the Android app. Other apps show the tag.</div>
+                    <table style="width:100%;border-collapse:collapse" id="taUsers">
+                        <thead><tr><th style="text-align:start">User</th><th>Alerts on</th><th>Action</th><th>Warn (s before)</th><th>Lowered volume (%)</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <button is="emby-button" type="submit" class="raised button-submit block"><span>Save</span></button>
+            </form>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        (function () {
+            var pluginId = '5c1b7f0e-3a7d-4e57-9a8c-2f6d0b1e7a11';
+            var page = document.querySelector('#TzevaAdomConfigPage');
+            var actions = [['Warn', 'Warn only'], ['LowerVolume', 'Warn and lower volume'], ['Skip', 'Warn and skip']];
+            var DEFAULT_ID = '00000000-0000-0000-0000-000000000000';
+
+            function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; }
+            function fmt(sec) { sec = Math.floor(sec); return Math.floor(sec / 3600) + ':' + ('0' + Math.floor(sec % 3600 / 60)).slice(-2) + ':' + ('0' + sec % 60).slice(-2); }
+            function norm(id) { return (id || '').replace(/-/g, '').toLowerCase(); }
+
+            function userRow(id, name, p) {
+                var opts = actions.map(function (a) { return '<option value="' + a[0] + '"' + (String(p.Action) === a[0] ? ' selected' : '') + '>' + a[1] + '</option>'; }).join('');
+                return '<tr data-user="' + id + '"><td>' + esc(name) + '</td>' +
+                    '<td style="text-align:center"><input type="checkbox" class="taEnabled"' + (p.Enabled ? ' checked' : '') + '></td>' +
+                    '<td><select class="taAction">' + opts + '</select></td>' +
+                    '<td><input type="number" class="taLead" min="0" max="60" step="1" value="' + p.LeadSeconds + '" style="width:5em"></td>' +
+                    '<td><input type="number" class="taVol" min="0" max="100" step="5" value="' + p.VolumePercent + '" style="width:5em"></td></tr>';
+            }
+
+            function loadStatus() {
+                ApiClient.getJSON(ApiClient.getUrl('TzevaAdom/Status')).then(function (s) {
+                    var banner = page.querySelector('#taDetectorBanner');
+                    banner.style.display = s.Installed ? 'none' : 'block';
+                    page.querySelector('#taInstall').style.display = s.PlatformSupported ? '' : 'none';
+                    page.querySelector('#taDetectorMsg').textContent = !s.PlatformSupported
+                        ? 'No detector is available for this server\'s platform (supported: linux-x64, linux-arm64, win-x64).'
+                        : s.Installing ? 'Installing detector…'
+                        : 'Detector not installed. No analysis runs until it is installed.' + (s.InstallError ? ' Last error: ' + s.InstallError : '');
+                    page.querySelector('#taStatus').innerHTML =
+                        'Detector: ' + esc(s.DetectorVersion) + (s.Installed ? ' (installed)' : '') + '<br>' +
+                        'Analysed: ' + s.Analysed + ' · with sirens: ' + s.WithSirens + ' · failed: ' + s.Failed + ' · queued: ' + s.Queued +
+                        (s.Current ? '<br>Analysing now: ' + esc(s.Current) : '') +
+                        '<br><span class="fieldDescription">The "Detect sirens" scheduled task analyses the library nightly; run it from Scheduled Tasks to start now.</span>';
+                    page.querySelector('#taItems').innerHTML = s.Items.length ? '<h4>Items with sirens</h4><ul>' + s.Items.map(function (i) {
+                        return '<li>' + esc(i.Name || i.ItemId) + (i.Status === 'failed' ? ' — failed: ' + esc(i.Error) :
+                            ': ' + i.Events.map(function (e) { return fmt(e.Start) + '–' + fmt(e.End) + ' (' + Math.round(e.PeakConfidence * 100) + '%)'; }).join(', ')) + '</li>';
+                    }).join('') + '</ul>' : '';
+                });
+            }
+
+            page.querySelector('#taInstall').addEventListener('click', function () {
+                page.querySelector('#taDetectorMsg').textContent = 'Installing detector…';
+                ApiClient.ajax({ type: 'POST', url: ApiClient.getUrl('TzevaAdom/Detector/Install') })
+                    .then(loadStatus, function () { loadStatus(); Dashboard.alert('Detector install failed. See the server log.'); });
+            });
+
+            page.addEventListener('pageshow', function () {
+                Dashboard.showLoadingMsg();
+                loadStatus();
+                Promise.all([
+                    ApiClient.getPluginConfiguration(pluginId),
+                    ApiClient.getJSON(ApiClient.getUrl('Library/VirtualFolders')),
+                    ApiClient.getUsers()
+                ]).then(function (r) {
+                    var config = r[0], folders = r[1], users = r[2];
+                    var selected = (config.LibraryIds || []).map(norm);
+                    page.querySelector('#taLibraries').innerHTML = folders.filter(function (f) {
+                        return !f.CollectionType || f.CollectionType === 'movies' || f.CollectionType === 'tvshows' || f.CollectionType === 'mixed';
+                    }).map(function (f) {
+                        return '<label><input is="emby-checkbox" type="checkbox" class="taLib" data-id="' + f.ItemId + '"' + (selected.indexOf(norm(f.ItemId)) >= 0 ? ' checked' : '') + '><span>' + esc(f.Name) + '</span></label>';
+                    }).join('');
+                    page.querySelector('#taThreshold').value = config.Threshold;
+                    page.querySelector('#taThreads').value = config.FfmpegThreads;
+                    page.querySelector('#taTagEnabled').checked = config.TagEnabled;
+                    page.querySelector('#taTagText').value = config.TagText;
+                    var rows = [userRow(DEFAULT_ID, 'Default (users not listed)', config.DefaultPreference)];
+                    users.forEach(function (u) {
+                        var p = (config.UserPreferences || []).filter(function (x) { return norm(x.UserId) === norm(u.Id); })[0] || config.DefaultPreference;
+                        rows.push(userRow(u.Id, u.Name, p));
+                    });
+                    page.querySelector('#taUsers tbody').innerHTML = rows.join('');
+                    page.dataset.users = JSON.stringify(users.map(function (u) { return u.Id; }));
+                    Dashboard.hideLoadingMsg();
+                });
+            });
+
+            page.querySelector('#TzevaAdomConfigForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                    config.LibraryIds = Array.prototype.map.call(page.querySelectorAll('.taLib:checked'), function (c) { return c.getAttribute('data-id'); });
+                    config.Threshold = parseFloat(page.querySelector('#taThreshold').value) || 0.35;
+                    config.FfmpegThreads = parseInt(page.querySelector('#taThreads').value, 10) || 1;
+                    config.TagEnabled = page.querySelector('#taTagEnabled').checked;
+                    config.TagText = page.querySelector('#taTagText').value || '⚠ Sirens';
+                    config.UserPreferences = [];
+                    Array.prototype.forEach.call(page.querySelectorAll('#taUsers tbody tr'), function (tr) {
+                        var p = {
+                            UserId: tr.getAttribute('data-user'),
+                            Enabled: tr.querySelector('.taEnabled').checked,
+                            Action: tr.querySelector('.taAction').value,
+                            LeadSeconds: parseFloat(tr.querySelector('.taLead').value) || 0,
+                            VolumePercent: parseInt(tr.querySelector('.taVol').value, 10) || 0
+                        };
+                        if (p.UserId === DEFAULT_ID) { config.DefaultPreference = p; } else { config.UserPreferences.push(p); }
+                    });
+                    ApiClient.updatePluginConfiguration(pluginId, config).then(Dashboard.processPluginConfigurationUpdateResult);
+                });
+                return false;
+            });
+        })();
+    </script>
+</div>
+</body>
+</html>

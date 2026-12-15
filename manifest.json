@@ -1,0 +1,12 @@
+[
+  {
+    "guid": "5c1b7f0e-3a7d-4e57-9a8c-2f6d0b1e7a11",
+    "name": "TzevaAdom",
+    "description": "Detects sirens in media ahead of time and alerts viewers.",
+    "overview": "Warns before sirens in movies and episodes, and can lower the volume or skip them.",
+    "owner": "YotamKorah",
+    "category": "General",
+    "imageUrl": "",
+    "versions": []
+  }
+]

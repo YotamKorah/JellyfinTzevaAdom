@@ -1,0 +1,46 @@
+name: Release
+
+# Push a tag like v0.1.0 to build the plugin zip, publish a GitHub release
+# and add the version to manifest.json on main.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build and test
+        run: dotnet test JellyfinTzevaAdom.slnx -c Release
+      - name: Package
+        id: pkg
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}.0"
+          dotnet publish src/Jellyfin.Plugin.TzevaAdom -c Release -o artifacts/publish -p:AssemblyVersion=$VERSION -p:FileVersion=$VERSION
+          ZIP="tzevaadom_${VERSION}.zip"
+          (cd artifacts/publish && zip -j "../$ZIP" Jellyfin.Plugin.TzevaAdom.dll)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "zip=artifacts/$ZIP" >> "$GITHUB_OUTPUT"
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "${{ steps.pkg.outputs.zip }}" --title "$GITHUB_REF_NAME" --generate-notes
+      - name: Update manifest.json
+        run: |
+          python3 scripts/update_manifest.py manifest.json "${{ steps.pkg.outputs.version }}" \
+            "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/$(basename ${{ steps.pkg.outputs.zip }})" \
+            "${{ steps.pkg.outputs.zip }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "Add ${GITHUB_REF_NAME} to manifest.json"
+          git push origin HEAD:main

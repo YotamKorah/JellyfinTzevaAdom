@@ -312,7 +312,7 @@ The plugin has its own **SQLite** database in the Jellyfin data folder, accessed
 
 | Risk | Mitigation |
 |---|---|
-| LiteRT may only offer its newer C API, which is less documented, for running the model from .NET | Milestone 0 tests it first; the ONNX fallback is ready |
+| LiteRT may only offer its newer C API, which is less documented, for running the model from .NET | **Resolved for linux-x64 (2026-12-15):** LiteRT 2.4.1 exports only the newer `LiteRt*` C API, and it works from .NET through function pointers (host buffers must be 64-byte aligned). Not yet run on linux-arm64 or Windows |
 | The poster badge uses Jellyfin internals that aren't a supported API | Admins can turn it off; test against each Jellyfin release |
 | The web page structure the script relies on (`video.htmlvideoplayer`, `index.html`) changes | The script is small and fails gracefully; server commands are the fallback |
 | Server-timed alerts are inaccurate at speeds other than 1× | 3 s margins; document the limitation |

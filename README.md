@@ -4,9 +4,49 @@ A [Jellyfin](https://jellyfin.org) plugin that finds sirens in your media librar
 
 For many people, especially in Israel, a siren on screen is not a sound effect: it is a trigger. The plugin scans your movies and episodes ahead of time and finds every siren: civil-defense, police, ambulance and fire-engine. Each viewer can then choose to be **warned**, to have the **volume lowered**, or to have the siren **skipped**.
 
-> **Status: design stage.** No code yet and nothing to install. The agreed design is in [docs/specification.md](docs/specification.md).
+> **Status: MVP (0.1).** Detection, the tag and alerts in the web app work and have been tested against Jellyfin 12.4. Other parts of the design are still to come; see [What works today](#what-works-today). The full design is in [docs/specification.md](docs/specification.md).
 
-## Planned features (v1)
+## What works today
+
+| Feature | MVP 0.1 |
+|---|---|
+| One-click detector install (verified downloads) | ✅ |
+| Analysis of movies and episodes, nightly and when items are added | ✅ |
+| Tag on items with sirens | ✅ |
+| Web app: warning, lower volume or skip | ✅ (the Android app uses the same script but is untested) |
+| Admin page: status, settings, per-user alert settings | ✅ (English only) |
+| TV and mobile apps: alerts during playback, poster badge | ❌ planned |
+| Admin review (confirm, reject, add) | ❌ planned |
+| Hebrew interface | ⚠️ the web warnings only |
+
+Known limits of the MVP:
+- Results are stored as one JSON file per item; the SQLite store in the spec comes later.
+- When the web app transcodes, a skip may wait for the stream to catch up.
+- The detection threshold (0.35) hasn't yet been tuned on a real test set.
+
+## Install
+
+1. In Jellyfin, open **Dashboard → Plugins → Repositories** and add:
+   `https://raw.githubusercontent.com/YotamKorah/JellyfinTzevaAdom/main/manifest.json`
+2. Install **TzevaAdom** from the catalog and restart Jellyfin.
+3. Open the plugin's page and click **Install** to download the detector (about 14 MB).
+4. Run the **Detect sirens** scheduled task, or wait for its nightly run.
+5. Set each user's alert action on the plugin page. Reload the web app so it picks up the script.
+
+Until the first release is tagged, the manifest has no versions; build from source instead.
+
+## Build from source
+
+```bash
+dotnet test JellyfinTzevaAdom.slnx
+dotnet publish src/Jellyfin.Plugin.TzevaAdom -c Release -o out
+```
+
+Copy `out/Jellyfin.Plugin.TzevaAdom.dll` into a folder such as `plugins/TzevaAdom_0.1.0.0/` in Jellyfin's config folder and restart Jellyfin. Releases are made by pushing a `v*` tag; the release workflow builds the zip and adds it to `manifest.json`.
+
+`tools/DetectorProbe` runs the detector on a raw 16 kHz mono float file, to check a new platform or model version.
+
+## Features (v1 design)
 
 - **Detection ahead of time.** A small audio-classification model (Google's [YAMNet](https://github.com/tensorflow/models/tree/master/research/audioset/yamnet)) analyses each item's default audio track, at night and as new items are added. Nothing is analysed during playback.
 - **It errs towards warning.** The detector is tuned so that an extra warning is more likely than a missed siren.
@@ -34,7 +74,7 @@ For many people, especially in Israel, a siren on screen is not a sound effect: 
 
 This table is based on reading each client's source code in December 2026. It hasn't been tested on real devices yet. See [docs/client-capabilities.md](docs/client-capabilities.md) for details.
 
-## Requirements (planned)
+## Requirements
 
 - Jellyfin **12.x** (built against 12.4).
 - Jellyfin server on Linux x64, Linux arm64 or Windows x64. Alpine/musl and 32-bit ARM aren't supported.
