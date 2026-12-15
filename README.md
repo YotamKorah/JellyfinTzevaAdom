@@ -4,7 +4,7 @@ A [Jellyfin](https://jellyfin.org) plugin that finds sirens in your media librar
 
 For many people, especially in Israel, a siren on screen is not a sound effect: it is a trigger. The plugin scans your movies and episodes ahead of time and finds every siren: civil-defense, police, ambulance and fire-engine. Each viewer can then choose to be **warned**, to have the **volume lowered**, or to have the siren **skipped**.
 
-> **Status: design stage.** No code yet and nothing to install. The agreed design is in the [project wiki](https://github.com/YotamKorah/JellyfinTzevaAdom/wiki).
+> **Status: design stage.** No code yet and nothing to install. The agreed design is in [docs/specification.md](docs/specification.md).
 
 ## Planned features (v1)
 
@@ -32,7 +32,7 @@ For many people, especially in Israel, a siren on screen is not a sound effect: 
 | Kodi (JellyCon) | — | ? | ⚠️ | ✅ |
 | Findroid, Roku | ✅ | ❌ | ❌ | ❌ |
 
-This table is based on reading each client's source code in December 2026. It hasn't been tested on real devices yet. See the wiki for details.
+This table is based on reading each client's source code in December 2026. It hasn't been tested on real devices yet. See [docs/client-capabilities.md](docs/client-capabilities.md) for details.
 
 ## Requirements (planned)
 
