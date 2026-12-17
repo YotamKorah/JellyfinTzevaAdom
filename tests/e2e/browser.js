@@ -1,7 +1,8 @@
 // Plays the "Siren Web" clip in jellyfin-web with headless Chromium and checks
-// that the injected TzevaAdom script reacts to the detected siren event.
+// that the injected TzevaAdom script reacts to the detected siren event. The
+// "badge" mode instead checks the siren badge on the item's details page.
 //
-//   node browser.js <warn|volume|skip> [screenshot.png]
+//   node browser.js <badge|warn|volume|skip> [screenshot.png]
 //
 // Env: JF_URL (default http://localhost:8096), JF_USER / JF_PASS (admin / admin),
 //      ITEM_ID, EVENT_START, EVENT_END (required: the item and the event the server detected, in seconds).
@@ -14,8 +15,8 @@ const url = process.env.JF_URL || 'http://localhost:8096';
 const itemId = process.env.ITEM_ID;
 const start = parseFloat(process.env.EVENT_START);
 const end = parseFloat(process.env.EVENT_END);
-if (!['warn', 'volume', 'skip'].includes(mode) || !itemId || !(end > start)) {
-  console.error('usage: ITEM_ID=<id> EVENT_START=<s> EVENT_END=<s> node browser.js <warn|volume|skip> [screenshot.png]');
+if (!['badge', 'warn', 'volume', 'skip'].includes(mode) || !itemId || !(end > start)) {
+  console.error('usage: ITEM_ID=<id> EVENT_START=<s> EVENT_END=<s> node browser.js <badge|warn|volume|skip> [screenshot.png]');
   process.exit(2);
 }
 
@@ -36,6 +37,22 @@ if (!['warn', 'volume', 'skip'].includes(mode) || !itemId || !(end > start)) {
 
   await page.goto(`${url}/web/#/details?id=${itemId}`);
   await page.waitForSelector('.btnPlay:not(.hide)', { timeout: 20000 });
+
+  if (mode === 'badge') {
+    const text = await page.waitForSelector('.itemDetailPage:not(.hide) .tzevaAdomBadge', { timeout: 15000 })
+      .then(b => b.textContent()).catch(() => null);
+    console.log('badge:', text);
+    if (shot) await page.screenshot({ path: shot });
+    await browser.close();
+    // The badge lists the start of each event as m:ss.
+    const want = `⚠ 1 siren: 0:${String(Math.floor(start)).padStart(2, '0')}`;
+    if (text !== want) {
+      console.log(`FAIL browser badge: expected "${want}", got ${JSON.stringify(text)}`);
+      process.exit(1);
+    }
+    console.log('PASS browser badge');
+    return;
+  }
   await page.click('.btnPlay:not(.hide)');
   await page.waitForSelector('video.htmlvideoplayer', { timeout: 20000 });
   await page.waitForFunction(() => {

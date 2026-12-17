@@ -4,6 +4,8 @@
 # results, the tag, the API, the web-script injection and (optionally) the
 # alerts in jellyfin-web.
 #
+# It also checks the tag upkeep and the poster badge served to native apps.
+#
 # Env:
 #   SOURCE        release (default): install from the published manifest/release, like a user would.
 #                 local: build the plugin from this checkout and drop the DLL in.
@@ -139,6 +141,79 @@ code=$(curl -s -o /dev/null -w '%{http_code}' "$J/TzevaAdom/web/client.js"); [ "
 curl -s "$J/web/index.html" | grep -q 'TzevaAdom/web/client.js' && pass "index.html injected" || fail "index.html not injected"
 curl -s -H 'Accept-Encoding: gzip, br' "$J/web/" | grep -aq 'TzevaAdom/web/client.js' && pass "index.html injected when gzip is asked for" || fail "index.html not injected with gzip"
 
+echo "== Tag upkeep"
+# Removing the tag by hand, as a metadata refresh can, puts it back.
+dto=$(jget "Users/$uid/Items/$mkv_id" | python3 -c "
+import json, sys
+d = json.load(sys.stdin)
+d['Tags'] = [t for t in d.get('Tags') or [] if t != '⚠ Sirens']
+print(json.dumps(d))")
+jpost "Items/$mkv_id" "$dto" >/dev/null
+sleep 3
+has_tag() { jget "Users/$uid/Items/$1" | json "'$2' in (d.get('Tags') or [])"; }
+[ "$(has_tag "$mkv_id" '⚠ Sirens')" = True ] && pass "tag restored after it was removed" || fail "tag not restored after it was removed"
+# Changing the tag text moves the tag on every item.
+set_config() {
+  local cfg
+  cfg=$(jget "Plugins/$GUID/Configuration" | python3 -c "
+import json, sys
+c = json.load(sys.stdin)
+c.update(json.loads(sys.argv[1]))
+print(json.dumps(c))" "$1")
+  jpost "Plugins/$GUID/Configuration" "$cfg" >/dev/null
+}
+set_config '{"TagText": "⚠ צבע אדום"}'; sleep 3
+[ "$(has_tag "$mkv_id" '⚠ צבע אדום')" = True ] && [ "$(has_tag "$mkv_id" '⚠ Sirens')" = False ] && pass "tag renamed" || fail "tag not renamed"
+set_config '{"TagEnabled": false}'; sleep 3
+[ "$(has_tag "$mkv_id" '⚠ צבע אדום')" = False ] && pass "tag removed when tagging is off" || fail "tag kept when tagging is off"
+set_config '{"TagEnabled": true, "TagText": "⚠ Sirens"}'; sleep 3
+[ "$(has_tag "$mkv_id" '⚠ Sirens')" = True ] && [ "$(has_tag "$web_id" '⚠ Sirens')" = True ] && pass "tag back after tagging is on again" || fail "tag missing after tagging is on again"
+
+echo "== Poster badge"
+# Item responses to a native app carry a marked primary image tag; the web app's don't.
+login_as() {
+  curl -s -X POST -H "Authorization: MediaBrowser Client=\"$1\", Device=\"cli\", DeviceId=\"tzevaadom-e2e-$2\", Version=\"1.0\"" \
+    -H 'Content-Type: application/json' -d '{"Username":"admin","Pw":"admin"}' "$J/Users/AuthenticateByName" | json 'd["AccessToken"]'
+}
+primary_tag() {
+  curl -s -H "Authorization: MediaBrowser Client=\"$1\", Device=\"cli\", DeviceId=\"tzevaadom-e2e-$2\", Version=\"1.0\", Token=\"$3\"" \
+    "$J/Users/$uid/Items/$mkv_id" | json "(d.get('ImageTags') or {}).get('Primary', '')"
+}
+native_token=$(login_as "Android TV" native); web_token=$(login_as "Jellyfin Web" web)
+native_tag=$(primary_tag "Android TV" native "$native_token"); web_tag=$(primary_tag "Jellyfin Web" web "$web_token")
+echo "   primary image tag: native $native_tag, web $web_tag"
+if [ -z "$web_tag" ]; then
+  fail "item has no primary image (was poster.jpg picked up?)"
+else
+  [[ "$native_tag" == "$web_tag"-tzevaadom* ]] && pass "native app gets a marked image tag" || fail "native app image tag not marked"
+  [[ "$web_tag" != *tzevaadom* ]] && pass "web app gets the plain image tag" || fail "web app image tag is marked"
+  curl -s -o "$WORKDIR/poster-plain.jpg" "$J/Items/$mkv_id/Images/Primary?tag=$web_tag&maxWidth=300"
+  curl -s -o "$WORKDIR/poster-badged.jpg" -D "$WORKDIR/poster-badged.headers" "$J/Items/$mkv_id/Images/Primary?tag=$native_tag&maxWidth=300"
+  if [ -s "$WORKDIR/poster-badged.jpg" ] && ! cmp -s "$WORKDIR/poster-plain.jpg" "$WORKDIR/poster-badged.jpg"; then
+    pass "marked image tag serves a badged poster"
+  else
+    fail "marked image tag served the plain poster"
+  fi
+  grep -qi "^etag: \"$native_tag\"" "$WORKDIR/poster-badged.headers" && pass "badged poster has its own ETag" || fail "badged poster ETag"
+  python3 - "$WORKDIR/poster-badged.jpg" "$WORKDIR/poster-plain.jpg" <<'PY' && pass "badge is in the top-left corner" || fail "badge not found in the top-left corner"
+import subprocess, sys
+# Decode one pixel inside the badge's yellow triangle and one far from it, with ffmpeg.
+def pixel(path, x, y):
+    out = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-vf", f"format=rgb24,crop=1:1:{x}:{y}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    return tuple(out[:3])
+r, g, b = pixel(sys.argv[1], 30, 75)
+plain = pixel(sys.argv[2], 280, 430)
+same = pixel(sys.argv[1], 280, 430)
+ok = r > 200 and g > 150 and b < 100 and all(abs(p - q) < 12 for p, q in zip(plain, same))
+print("   badge pixel", (r, g, b), "corner", same, "plain corner", plain)
+sys.exit(0 if ok else 1)
+PY
+fi
+set_config '{"PosterBadgeEnabled": false}'
+native_tag_off=$(primary_tag "Android TV" native "$native_token")
+[ "$native_tag_off" = "$web_tag" ] && pass "no marked tag when the poster badge is off" || fail "marked tag while the poster badge is off ($native_tag_off)"
+set_config '{"PosterBadgeEnabled": true}'
+
 set_action() {
   local cfg
   cfg=$(jget "Plugins/$GUID/Configuration" | python3 -c "
@@ -155,6 +230,11 @@ if [ "$BROWSER" = 1 ]; then
   export NODE_PATH=${NODE_PATH:-$(npm root -g)} JF_URL=$J ITEM_ID=$web_id \
     EVENT_START=$(echo "$ev" | json 'd[0]["Start"]') EVENT_END=$(echo "$ev" | json 'd[0]["End"]')
   echo "   event $EVENT_START-$EVENT_END s" 
+  if node "$here/browser.js" badge "$WORKDIR/browser-badge.png" > "$WORKDIR/browser-badge.log" 2>&1; then
+    pass "browser badge"
+  else
+    fail "browser badge (see $WORKDIR/browser-badge.log)"; tail -5 "$WORKDIR/browser-badge.log"
+  fi
   for m in warn:Warn volume:LowerVolume skip:Skip; do
     set_action "${m#*:}"
     if node "$here/browser.js" "${m%%:*}" "$WORKDIR/browser-${m%%:*}.png" > "$WORKDIR/browser-${m%%:*}.log" 2>&1; then

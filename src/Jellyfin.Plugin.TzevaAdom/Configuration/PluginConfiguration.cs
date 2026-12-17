@@ -47,6 +47,9 @@ public class PluginConfiguration : BasePluginConfiguration
 
     public string TagText { get; set; } = "⚠ Sirens";
 
+    /// <summary>Gets or sets a value indicating whether native apps get a ⚠ badge on the posters of items with sirens.</summary>
+    public bool PosterBadgeEnabled { get; set; } = true;
+
     /// <summary>Gets or sets the ffmpeg thread count used for audio extraction.</summary>
     public int FfmpegThreads { get; set; } = 1;
 

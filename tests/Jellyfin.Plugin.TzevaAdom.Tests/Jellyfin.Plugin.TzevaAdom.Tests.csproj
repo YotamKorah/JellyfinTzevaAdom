@@ -9,6 +9,10 @@
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <!-- Jellyfin provides these at run time; the tests need them loaded. -->
+    <PackageReference Include="Jellyfin.Model" Version="12.4.0" />
+    <PackageReference Include="SkiaSharp" Version="3.119.4" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="3.119.4" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/Jellyfin.Plugin.TzevaAdom/Jellyfin.Plugin.TzevaAdom.csproj" />

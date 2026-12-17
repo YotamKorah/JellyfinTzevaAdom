@@ -22,6 +22,7 @@ public class AnalysisService
     private readonly ISessionManager _sessionManager;
     private readonly DetectorManager _detectorManager;
     private readonly ResultStore _store;
+    private readonly TagService _tags;
     private readonly ILogger<AnalysisService> _logger;
     private readonly SemaphoreSlim _lock = new(1, 1);
 
@@ -31,6 +32,7 @@ public class AnalysisService
         ISessionManager sessionManager,
         DetectorManager detectorManager,
         ResultStore store,
+        TagService tags,
         ILogger<AnalysisService> logger)
     {
         _libraryManager = libraryManager;
@@ -38,6 +40,7 @@ public class AnalysisService
         _sessionManager = sessionManager;
         _detectorManager = detectorManager;
         _store = store;
+        _tags = tags;
         _logger = logger;
     }
 
@@ -110,7 +113,7 @@ public class AnalysisService
             }
 
             _store.Save(result);
-            await ApplyTagAsync(item, result, cancellationToken).ConfigureAwait(false);
+            await _tags.ApplyAsync(item, result, cancellationToken).ConfigureAwait(false);
             _logger.LogInformation("TzevaAdom analysed {Name}: {Count} siren event(s)", item.Name, result.Events.Count);
         }
         finally
@@ -118,21 +121,6 @@ public class AnalysisService
             Current = null;
             _lock.Release();
         }
-    }
-
-    /// <summary>Adds or removes the siren tag so it matches the stored result.</summary>
-    public async Task ApplyTagAsync(BaseItem item, ItemResult? result, CancellationToken cancellationToken)
-    {
-        var tag = Config.TagText;
-        var want = Config.TagEnabled && result is { Events.Count: > 0 };
-        var has = item.Tags.Contains(tag, StringComparer.OrdinalIgnoreCase);
-        if (want == has || string.IsNullOrWhiteSpace(tag))
-        {
-            return;
-        }
-
-        item.Tags = want ? [.. item.Tags, tag] : item.Tags.Where(t => !string.Equals(t, tag, StringComparison.OrdinalIgnoreCase)).ToArray();
-        await item.UpdateToRepositoryAsync(ItemUpdateType.MetadataEdit, cancellationToken).ConfigureAwait(false);
     }
 
     internal static string FileFingerprint(BaseItem item)

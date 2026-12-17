@@ -35,13 +35,22 @@
                         <label><input is="emby-checkbox" type="checkbox" id="taTagEnabled"><span>Tag items that contain sirens</span></label>
                     </div>
                     <div class="inputContainer">
-                        <input is="emby-input" type="text" id="taTagText" label="Tag text">
+                        <input is="emby-input" type="text" id="taTagText" label="Tag text" list="taTagSuggestions">
+                        <datalist id="taTagSuggestions">
+                            <option value="⚠ Sirens"></option>
+                            <option value="⚠ צבע אדום"></option>
+                        </datalist>
+                        <div class="fieldDescription">Shown in the web app and the Android app. Changing it moves the tag on every analysed item.</div>
+                    </div>
+                    <div class="checkboxContainer">
+                        <label><input is="emby-checkbox" type="checkbox" id="taPosterBadge"><span>Draw a ⚠ badge on posters in TV and mobile apps</span></label>
+                        <div class="fieldDescription">For apps that don't show tags, such as Android TV, Swiftfin, Findroid and Roku. The stored images aren't changed. Apps may keep showing cached posters until they reload them.</div>
                     </div>
                 </div>
 
                 <div class="verticalSection">
                     <h3>Alerts per user</h3>
-                    <div class="fieldDescription">Alerts during playback currently work in the web app and the Android app. Other apps show the tag.</div>
+                    <div class="fieldDescription">Alerts during playback currently work in the web app and the Android app. Other apps show the poster badge.</div>
                     <table style="width:100%;border-collapse:collapse" id="taUsers">
                         <thead><tr><th style="text-align:start">User</th><th>Alerts on</th><th>Action</th><th>Warn (s before)</th><th>Lowered volume (%)</th></tr></thead>
                         <tbody></tbody>
@@ -119,6 +128,7 @@
                     page.querySelector('#taThreads').value = config.FfmpegThreads;
                     page.querySelector('#taTagEnabled').checked = config.TagEnabled;
                     page.querySelector('#taTagText').value = config.TagText;
+                    page.querySelector('#taPosterBadge').checked = config.PosterBadgeEnabled !== false;
                     var rows = [userRow(DEFAULT_ID, 'Default (users not listed)', config.DefaultPreference)];
                     users.forEach(function (u) {
                         var p = (config.UserPreferences || []).filter(function (x) { return norm(x.UserId) === norm(u.Id); })[0] || config.DefaultPreference;
@@ -139,6 +149,7 @@
                     config.FfmpegThreads = parseInt(page.querySelector('#taThreads').value, 10) || 1;
                     config.TagEnabled = page.querySelector('#taTagEnabled').checked;
                     config.TagText = page.querySelector('#taTagText').value || '⚠ Sirens';
+                    config.PosterBadgeEnabled = page.querySelector('#taPosterBadge').checked;
                     config.UserPreferences = [];
                     Array.prototype.forEach.call(page.querySelectorAll('#taUsers tbody tr'), function (tr) {
                         var p = {

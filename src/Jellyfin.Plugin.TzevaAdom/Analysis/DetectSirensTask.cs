@@ -14,13 +14,15 @@ public class DetectSirensTask : IScheduledTask
     private readonly AnalysisService _analysis;
     private readonly DetectorManager _detector;
     private readonly ResultStore _store;
+    private readonly TagService _tags;
     private readonly ILogger<DetectSirensTask> _logger;
 
-    public DetectSirensTask(AnalysisService analysis, DetectorManager detector, ResultStore store, ILogger<DetectSirensTask> logger)
+    public DetectSirensTask(AnalysisService analysis, DetectorManager detector, ResultStore store, TagService tags, ILogger<DetectSirensTask> logger)
     {
         _analysis = analysis;
         _detector = detector;
         _store = store;
+        _tags = tags;
         _logger = logger;
     }
 
@@ -52,7 +54,7 @@ public class DetectSirensTask : IScheduledTask
             else
             {
                 // Metadata refreshes can drop the tag; put it back.
-                await _analysis.ApplyTagAsync(item, _store.Get(item.Id), cancellationToken).ConfigureAwait(false);
+                await _tags.ApplyAsync(item, _store.Get(item.Id), cancellationToken).ConfigureAwait(false);
             }
 
             progress.Report(100.0 * (i + 1) / items.Length);
