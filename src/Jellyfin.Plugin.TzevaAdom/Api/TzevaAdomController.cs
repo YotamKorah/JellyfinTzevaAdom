@@ -82,8 +82,8 @@ public class TzevaAdomController : ControllerBase
         var results = _store.All();
         return new
         {
-            DetectorVersion = DetectorManager.Version,
-            PlatformSupported = DetectorManager.PlatformSupported,
+            DetectorVersion = DetectorRelease.Version,
+            PlatformSupported = DetectorRelease.PlatformSupported,
             Installed = _detector.IsInstalled,
             Installing = _detector.Installing,
             InstallError = _detector.LastError,
@@ -111,7 +111,7 @@ public class TzevaAdomController : ControllerBase
     [Authorize(Policy = AdminPolicy)]
     public async Task<ActionResult> InstallDetector(CancellationToken cancellationToken)
     {
-        if (!DetectorManager.PlatformSupported)
+        if (!DetectorRelease.PlatformSupported)
         {
             return BadRequest("No detector is available for this server's platform.");
         }

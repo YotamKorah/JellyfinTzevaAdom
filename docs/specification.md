@@ -89,16 +89,9 @@ The plugin package contains **no** model or native libraries. Instead:
 1. **Pick items:** movies and episodes in the libraries the admin selected. Home videos are an option, off by default. Music videos are never analysed.
 2. **Extract audio:** run Jellyfin's bundled ffmpeg (path from `IMediaEncoder.EncoderPath`) as a separate process. It decodes the **default audio track** (§4.5) to 16 kHz mono float PCM and streams it to the detector.
 3. **Classify:** run YAMNet on 0.975 s windows with a 0.48 s hop.
-4. **Score:** each window's siren score is the **highest** of these YAMNet classes:
+4. **Score:** each window's siren score is the score of YAMNet class 391, *Civil defense siren*. The category is a list of classes (the window score is the highest among them), but v1 uses only this one.
 
-   | Index | Class |
-   |---|---|
-   | 316 | Emergency vehicle |
-   | 317 | Police car (siren) |
-   | 318 | Ambulance (siren) |
-   | 319 | Fire engine, fire truck (siren) |
-   | 390 | Siren |
-   | 391 | Civil defense siren |
+   The plugin warns about air-raid style sirens. Emergency-vehicle sirens (police, ambulance, fire engine) are common in films and are not a target, so the vehicle classes 316–319 are left out, and the test set counts vehicle sirens as traps. The generic class 390, *Siren*, is left out too: on the test set it scores 0.5–1.0 on vehicle sirens and catches no air-raid or Israeli siren that 391 misses. The spoken "Tzeva Adom" announcement and the steady-tone memorial siren score near zero on every siren class; the announcement is tracked in the test set as a known miss, and the memorial siren is out of scope.
 
 5. **Find events:**
    - A window counts as a siren when its score is above a threshold. The threshold is tuned on the test set for recall (§10).

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <!-- The same detection code the plugin runs. Compiled in rather than referenced, because the plugin assembly needs Jellyfin at runtime. -->
+  <ItemGroup>
+    <Compile Include="../../src/Jellyfin.Plugin.TzevaAdom/Detection/ISoundEventDetector.cs" />
+    <Compile Include="../../src/Jellyfin.Plugin.TzevaAdom/Detection/LiteRtYamnetDetector.cs" />
+    <Compile Include="../../src/Jellyfin.Plugin.TzevaAdom/Detection/DetectorRelease.cs" />
+    <Compile Include="../../src/Jellyfin.Plugin.TzevaAdom/Analysis/AudioDecoder.cs" />
+    <Compile Include="../../src/Jellyfin.Plugin.TzevaAdom/Analysis/WindowScanner.cs" />
+    <Compile Include="../../src/Jellyfin.Plugin.TzevaAdom/Analysis/SirenCategory.cs" />
+    <Compile Include="../../src/Jellyfin.Plugin.TzevaAdom/Analysis/EventBuilder.cs" />
+    <Compile Include="../../src/Jellyfin.Plugin.TzevaAdom/Analysis/SirenEvent.cs" />
+  </ItemGroup>
+</Project>
