@@ -1,0 +1,54 @@
+# AGENTS.md
+
+This file provides guidance to AI coding agents working with code in this repository.
+
+## What this is
+
+A Jellyfin 12.x server plugin (C#, .NET 10) that detects sirens in movies/episodes ahead of time with YAMNet and alerts viewers during playback (warn, lower volume, or skip). The design is in `docs/specification.md`; per-client playback capabilities are in `docs/client-capabilities.md`.
+
+## Commands
+
+```bash
+dotnet build JellyfinTzevaAdom.slnx
+dotnet test JellyfinTzevaAdom.slnx                       # what CI runs (with -c Release)
+dotnet test JellyfinTzevaAdom.slnx --filter "FullyQualifiedName~EventBuilderTests"   # one test class
+dotnet test JellyfinTzevaAdom.slnx --filter "FullyQualifiedName~EventBuilderTests.<Method>"
+dotnet publish src/Jellyfin.Plugin.TzevaAdom -c Release -o out   # produces the plugin DLL
+```
+
+Manual install: copy `out/Jellyfin.Plugin.TzevaAdom.dll` into `plugins/TzevaAdom_<version>/` in Jellyfin's config folder and restart Jellyfin.
+
+`tools/DetectorProbe` runs the detector on a raw f32le 16 kHz mono file: `dotnet run --project tools/DetectorProbe -- <libLiteRt> <yamnet.tflite> <audio.f32>`. Use it to check a new platform or model version.
+
+Releases: pushing a `v*` tag runs `.github/workflows/release.yml`, which builds the zip, creates the GitHub release, and commits the new version to `manifest.json` on `main` via `scripts/update_manifest.py`. Don't hand-edit versions in `manifest.json`.
+
+## Architecture
+
+Services are registered in `PluginServiceRegistrator.cs` (all singletons). `Plugin.Instance` is a static used to reach configuration (`Plugin.Instance!.Configuration`) and the data folder `<DataPath>/tzevaadom`.
+
+**Detection (`Detection/`)**
+- `DetectorManager` downloads the YAMNet `.tflite` model and the native LiteRT runtime (`libLiteRt.so`/`.dll`) from fixed upstream URLs, only when an admin clicks Install, and verifies pinned SHA-256 hashes. Files go in `<DataPath>/tzevaadom/detector/<Version>/`. Supported: Linux x64, Linux arm64, Windows x64.
+- `DetectorManager.Version` plus the model hash plus the threshold form the *detector fingerprint*. Changing `Version`, the model, or the threshold makes every stored result stale and triggers re-analysis.
+- `LiteRtYamnetDetector` calls the LiteRT C API through `NativeLibrary.Load` and unsafe function pointers (hence `AllowUnsafeBlocks`). There is no managed ML dependency. Input is a 15600-sample (0.975 s) window and output is 521 AudioSet class scores.
+
+**Analysis (`Analysis/`)**
+- `AnalysisService` runs one item at a time (semaphore). It starts Jellyfin's ffmpeg (`IMediaEncoder.EncoderPath`) to decode the default audio track to 16 kHz mono f32le on stdout, then slides the window with a 7680-sample hop (0.48 s). For each window it takes the max score over `SirenClasses` (316–319, 390, 391). It pauses while any session is transcoding.
+- `EventBuilder` turns per-window scores into `SirenEvent`s: on-threshold with hysteresis (off = threshold × 0.6), drops events shorter than 1 s, merges events less than 10 s apart. This is the main unit-tested logic.
+- `ResultStore` keeps one JSON file per item in `<DataPath>/tzevaadom/results/`, with an in-memory cache.
+- An item is re-analysed when its file fingerprint (path|size|mtime) or its detector fingerprint differs from the stored result (`NeedsAnalysis`).
+- Two triggers: `DetectSirensTask` (Jellyfin scheduled task, nightly) and `LibraryWatcher` (hosted service that queues `ItemAdded` items and deletes results on `ItemRemoved`).
+- After analysis, `ApplyTagAsync` adds or removes the configurable tag (`TagText`, default "⚠ Sirens") on the item.
+
+**Web delivery (`Web/`, `Api/`)**
+- `ScriptInjectionStartupFilter` is ASP.NET middleware that rewrites jellyfin-web's `index.html` responses in memory to add `<script src="../TzevaAdom/web/client.js">`. Nothing on disk is patched. It forces an uncompressed, non-conditional response so the HTML can be edited.
+- `client.js` (embedded resource, served by `TzevaAdomController`) wraps `ApiClient.reportPlaybackStart/Progress/Stopped` to learn the current item and position. It fetches `TzevaAdom/Me` (user preference) and `TzevaAdom/Items/{id}/Events`, then warns, ducks volume, or seeks past events. It has to fail quietly and must never break playback reporting. Plain ES5 IIFE with no build step. Hebrew/English strings are chosen from the page language.
+- `TzevaAdomController` (route prefix `TzevaAdom`) also serves the admin status and detector install endpoints used by `Configuration/configPage.html`, the admin page (an embedded resource).
+
+**Configuration**: `PluginConfiguration` holds global settings (libraries, threshold, tag, ffmpeg threads) and per-user `UserPreference` entries (action, lead seconds, volume percent) plus a default preference.
+
+## Conventions
+
+- `ImplicitUsings` is disabled in the plugin project, so write explicit `using` directives. The test project has implicit usings on.
+- `Jellyfin.Controller`/`Jellyfin.Model` are referenced with `ExcludeAssets="runtime"`, and `CopyLocalLockFileAssemblies` is false. Only the plugin DLL ships, so don't add NuGet dependencies that need to be deployed alongside it.
+- Tests reach internals through `InternalsVisibleTo` (e.g. `ScriptInjectionStartupFilter.Inject`). Keep testable logic in `internal static` methods.
+- New embedded files (HTML/JS) need an `<EmbeddedResource>` entry in the csproj.
