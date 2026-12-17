@@ -2,4 +2,5 @@
   <Project Path="src/Jellyfin.Plugin.TzevaAdom/Jellyfin.Plugin.TzevaAdom.csproj" />
   <Project Path="tests/Jellyfin.Plugin.TzevaAdom.Tests/Jellyfin.Plugin.TzevaAdom.Tests.csproj" />
   <Project Path="tools/DetectorProbe/DetectorProbe.csproj" />
+  <Project Path="tools/SirenEval/SirenEval.csproj" />
 </Solution>

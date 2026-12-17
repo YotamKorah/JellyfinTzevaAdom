@@ -18,6 +18,8 @@ dotnet publish src/Jellyfin.Plugin.TzevaAdom -c Release -o out   # produces the 
 
 Manual install: copy `out/Jellyfin.Plugin.TzevaAdom.dll` into `plugins/TzevaAdom_<version>/` in Jellyfin's config folder and restart Jellyfin.
 
+`tools/SirenEval` scores the siren test set in `testset/` and reports recall and false alarms; see `testset/README.md`. Audio and scores live in `testset/.cache/` (gitignored); only `manifest.json` is committed. `testset/fetch.py` needs `FREESOUND_API_KEY` from the environment or `.env`.
+
 `tools/DetectorProbe` runs the detector on a raw f32le 16 kHz mono file: `dotnet run --project tools/DetectorProbe -- <libLiteRt> <yamnet.tflite> <audio.f32>`. Use it to check a new platform or model version.
 
 Releases: pushing a `v*` tag runs `.github/workflows/release.yml`, which builds the zip, creates the GitHub release, and commits the new version to `manifest.json` on `main` via `scripts/update_manifest.py`. Don't hand-edit versions in `manifest.json`.
@@ -28,11 +30,12 @@ Services are registered in `PluginServiceRegistrator.cs` (all singletons). `Plug
 
 **Detection (`Detection/`)**
 - `DetectorManager` downloads the YAMNet `.tflite` model and the native LiteRT runtime (`libLiteRt.so`/`.dll`) from fixed upstream URLs, only when an admin clicks Install, and verifies pinned SHA-256 hashes. Files go in `<DataPath>/tzevaadom/detector/<Version>/`. Supported: Linux x64, Linux arm64, Windows x64.
-- `DetectorManager.Version` plus the model hash plus the threshold form the *detector fingerprint*. Changing `Version`, the model, or the threshold makes every stored result stale and triggers re-analysis.
+- The pinned versions, URLs and hashes live in `DetectorRelease` (no Jellyfin dependencies, so tools compile it in). `DetectorRelease.Version` plus the model hash, the siren classes and the threshold form the *detector fingerprint*. Changing `Version`, the model, the classes or the threshold makes every stored result stale and triggers re-analysis.
 - `LiteRtYamnetDetector` calls the LiteRT C API through `NativeLibrary.Load` and unsafe function pointers (hence `AllowUnsafeBlocks`). There is no managed ML dependency. Input is a 15600-sample (0.975 s) window and output is 521 AudioSet class scores.
 
 **Analysis (`Analysis/`)**
-- `AnalysisService` runs one item at a time (semaphore). It starts Jellyfin's ffmpeg (`IMediaEncoder.EncoderPath`) to decode the default audio track to 16 kHz mono f32le on stdout, then slides the window with a 7680-sample hop (0.48 s). For each window it takes the max score over `SirenClasses` (316–319, 390, 391). It pauses while any session is transcoding.
+- `AnalysisService` runs one item at a time (semaphore). `AudioDecoder` runs Jellyfin's ffmpeg (`IMediaEncoder.EncoderPath`) to decode the default audio track to 16 kHz mono f32le on stdout. `WindowScanner` slides the window with a 7680-sample hop (0.48 s). For each window, `SirenCategory.Score` takes the max score over `SirenCategory.Classes` (only 391 Civil defense siren; 390 Siren and the emergency-vehicle classes fire on police and ambulance sirens and are left out on purpose, see `docs/specification.md` §4.3). The classes are part of the detector fingerprint. Analysis pauses while any session is transcoding.
+- `AudioDecoder`, `WindowScanner`, `SirenCategory`, `EventBuilder` and the detector have no Jellyfin dependencies, so `tools/SirenEval` compiles them in and measures exactly what the plugin runs.
 - `EventBuilder` turns per-window scores into `SirenEvent`s: on-threshold with hysteresis (off = threshold × 0.6), drops events shorter than 1 s, merges events less than 10 s apart. This is the main unit-tested logic.
 - `ResultStore` keeps one JSON file per item in `<DataPath>/tzevaadom/results/`, with an in-memory cache.
 - An item is re-analysed when its file fingerprint (path|size|mtime) or its detector fingerprint differs from the stored result (`NeedsAnalysis`).

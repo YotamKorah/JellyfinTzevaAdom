@@ -1,0 +1,862 @@
+{
+  "items": [
+    {
+      "id": "fs-119955",
+      "kind": "trap",
+      "subtype": "theremin",
+      "split": "tune",
+      "events": [],
+      "freesoundId": 119955,
+      "name": "stretched theremin#2.flac",
+      "author": "Timbre",
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "url": "https://freesound.org/people/Timbre/sounds/119955/",
+      "duration": 55.65,
+      "sha256": "f004dc11b0859e73f9a30d28a05f39944e0cfc0e0dcbaf01bffc7c754807d075"
+    },
+    {
+      "id": "fs-131930",
+      "kind": "trap",
+      "subtype": "air-horn",
+      "split": "holdout",
+      "events": [],
+      "freesoundId": 131930,
+      "name": "Industrial Air Horn",
+      "author": "mcpable",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/mcpable/sounds/131930/",
+      "duration": 2.57,
+      "sha256": "a73670ddeee9bed590c19a928715a4ed866893992c849261d7acbc37e8966a9a"
+    },
+    {
+      "id": "fs-153627",
+      "kind": "trap",
+      "subtype": "violin",
+      "split": "tune",
+      "events": [],
+      "freesoundId": 153627,
+      "name": "Violin Tenuto Non-Vibrato Glissando 5",
+      "author": "Carlos_Vaquero",
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "url": "https://freesound.org/people/Carlos_Vaquero/sounds/153627/",
+      "duration": 6.41,
+      "sha256": "288c0b34b3888569113b1bb7ce6e9fbaba356ce64f2214429f0f8133a85c205d"
+    },
+    {
+      "id": "fs-157463",
+      "kind": "siren",
+      "subtype": "air-raid",
+      "split": "tune",
+      "events": [
+        [
+          0.0,
+          167.91
+        ]
+      ],
+      "freesoundId": 157463,
+      "name": "Air Raid Siren",
+      "author": "cocaine",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/cocaine/sounds/157463/",
+      "duration": 167.91,
+      "sha256": "83b128b6a31fa4cbbfe532f773117ec687378cbd0e5913373c839690dc07e835"
+    },
+    {
+      "id": "fs-170478",
+      "kind": "bed",
+      "subtype": "gunfire",
+      "split": "tune",
+      "events": [],
+      "freesoundId": 170478,
+      "name": "Distant WW2 Gunfire Kent.wav",
+      "author": "Cheeseheadburger",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://freesound.org/people/Cheeseheadburger/sounds/170478/",
+      "duration": 68.82,
+      "sha256": "91f9617b7af199de8bbbe9cabadb1107c6c96ac4b9958964b0f38cf015b046b5"
+    },
+    {
+      "id": "fs-179606",
+      "kind": "siren",
+      "subtype": "air-raid",
+      "split": "holdout",
+      "events": [
+        [
+          0.0,
+          93.62
+        ]
+      ],
+      "freesoundId": 179606,
+      "name": "Air Raid Siren - Shanghai.wav",
+      "author": "RTB45",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://freesound.org/people/RTB45/sounds/179606/",
+      "duration": 93.62,
+      "sha256": "4fe72900ec27ed76dc54fa38ffc7a65b5175ed40ec401f1fc3477ac7aaa3e48a"
+    },
+    {
+      "id": "fs-236993",
+      "kind": "siren",
+      "subtype": "air-raid",
+      "split": "holdout",
+      "events": [
+        [
+          0.0,
+          42.45
+        ]
+      ],
+      "freesoundId": 236993,
+      "name": "Air raid warning sirens 1 (07 may 2014).wav",
+      "author": "mugwood",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://freesound.org/people/mugwood/sounds/236993/",
+      "duration": 42.45,
+      "sha256": "352863d527ff83d4eb5affbd8a0c733b3060fdd8d68d518e370379b62b06775a"
+    },
+    {
+      "id": "fs-244361",
+      "kind": "bed",
+      "subtype": "rain",
+      "split": "tune",
+      "events": [],
+      "freesoundId": 244361,
+      "name": "Heavy Rain - Front Porch - 2.wav",
+      "author": "soundman516",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://freesound.org/people/soundman516/sounds/244361/",
+      "duration": 106.06,
+      "sha256": "ec24c5769832c31dc3f8b88095c3086d8c23af375db9837468d7d4ea64f78ac3"
+    },
+    {
+      "id": "fs-262274",
+      "kind": "trap",
+      "subtype": "soprano",
+      "split": "holdout",
+      "events": [],
+      "freesoundId": 262274,
+      "name": "ABIDE WITH ME - Opera vocals.wav",
+      "author": "The_Sound_Side",
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "url": "https://freesound.org/people/The_Sound_Side/sounds/262274/",
+      "duration": 102.88,
+      "sha256": "4e59d5a47010e3f1f9ad9abd8db0d84103da0cd8a0974aad5b1a600a8d96455c"
+    },
+    {
+      "id": "fs-315758",
+      "kind": "trap",
+      "subtype": "fire-engine",
+      "split": "tune",
+      "events": [],
+      "freesoundId": 315758,
+      "name": "Fire Truck Siren",
+      "author": "contramundum",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/contramundum/sounds/315758/",
+      "duration": 21.0,
+      "sha256": "aba4c34462fe3c93a117b85a315c541817721ec7d754702e6c6bd855eb417351"
+    },
+    {
+      "id": "fs-324576",
+      "kind": "siren",
+      "subtype": "air-raid",
+      "split": "tune",
+      "events": [
+        [
+          0.0,
+          152.02
+        ]
+      ],
+      "freesoundId": 324576,
+      "name": "HLS273 Sirene Signal: Warnung",
+      "author": "dcf77",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://freesound.org/people/dcf77/sounds/324576/",
+      "duration": 152.02,
+      "sha256": "e312df9f0af5670d872bb7f964620ae65d114b5bc87c55454b1ebc25656081ef"
+    },
+    {
+      "id": "fs-326442",
+      "kind": "bed",
+      "subtype": "gunfire",
+      "split": "tune",
+      "events": [],
+      "freesoundId": 326442,
+      "name": "Battle, war zone gun fight",
+      "author": "alanmcki",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/alanmcki/sounds/326442/",
+      "duration": 40.15,
+      "sha256": "2e6982f2130a6be91affca927a0a7b1ed3e6acd97eafb62da503aea964c2364a"
+    },
+    {
+      "id": "fs-331624",
+      "kind": "bed",
+      "subtype": "music",
+      "split": "tune",
+      "events": [],
+      "freesoundId": 331624,
+      "name": "The Dramatic Music.wav",
+      "author": "xtrgamr",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://freesound.org/people/xtrgamr/sounds/331624/",
+      "duration": 54.68,
+      "sha256": "942c7ee74c6c3cda20b55e4fbe3615366aa8a6339e076f137b84ae40fa449131"
+    },
+    {
+      "id": "fs-336640",
+      "kind": "siren",
+      "subtype": "air-raid",
+      "split": "holdout",
+      "events": [
+        [
+          0.0,
+          77.21
+        ]
+      ],
+      "freesoundId": 336640,
+      "name": "Alarm, Air Raid Siren, Test, Devonport, Sony PCM M-10.wav",
+      "author": "audiojacked",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/audiojacked/sounds/336640/",
+      "duration": 77.21,
+      "sha256": "9c0de674a663e831cdae52e604b0c2fbb2c8921e922df86f9dff6705f52ef236"
+    },
+    {
+      "id": "fs-347334",
+      "kind": "trap",
+      "subtype": "police",
+      "split": "tune",
+      "events": [],
+      "freesoundId": 347334,
+      "name": "Berlin, Friedrichstraße police car siren XY .wav",
+      "author": "gladkiy",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/gladkiy/sounds/347334/",
+      "duration": 43.92,
+      "sha256": "8be048faf3d0013065bbbe04172615daf7638259cd8e5c324c5d59459e2ba5e0"
+    },
+    {
+      "id": "fs-350508",
+      "kind": "trap",
+      "subtype": "klaxon",
+      "split": "holdout",
+      "events": [],
+      "freesoundId": 350508,
+      "name": "Red Alert Klaxon",
+      "author": "Kinoton",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Kinoton/sounds/350508/",
+      "duration": 19.0,
+      "sha256": "c5db685c08ed2c0185234bb809addd1f4c8e1e71f56220c7fc96be96b1c16aeb"
+    },
+    {
+      "id": "fs-369848",
+      "kind": "trap",
+      "subtype": "smoke-alarm",
+      "split": "holdout",
+      "events": [],
+      "freesoundId": 369848,
+      "name": "Smoke detector alarm, close perspective.wav",
+      "author": "SpliceSound",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/SpliceSound/sounds/369848/",
+      "duration": 16.04,
+      "sha256": "1441426cd8d1109e72798c907e71e515a73901e6058a00cf0fad3308a9002793"
+    },
+    {
+      "id": "fs-372251",
+      "kind": "trap",
+      "subtype": "alert-chime",
+      "split": "tune",
+      "events": [],
+      "freesoundId": 372251,
+      "name": "Standard Emergency Warning Signal (SEWS)",
+      "author": "mpaol2023",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/mpaol2023/sounds/372251/",
+      "duration": 8.03,
+      "sha256": "04ccc345e0f1c5a0b30f5bd9bc6e6acc6637ba023b11321367dbe25d154aa5ed"
+    },
+    {
+      "id": "fs-382611",
+      "kind": "siren",
+      "subtype": "air-raid",
+      "split": "holdout",
+      "events": [
+        [
+          0.0,
+          80.48
+        ]
+      ],
+      "freesoundId": 382611,
+      "name": "Air raid siren (Prague)",
+      "author": "nooly",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/nooly/sounds/382611/",
+      "duration": 80.48,
+      "sha256": "dbe65f03e2267221d64786de76517454ae5f60ad323034e24ada7802966aca2c"
+    },
+    {
+      "id": "fs-39360",
+      "kind": "trap",
+      "subtype": "synth-sweep",
+      "split": "tune",
+      "events": [],
+      "freesoundId": 39360,
+      "name": "Q Saw filter sweep - G#2.flac",
+      "author": "Jovica",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://freesound.org/people/Jovica/sounds/39360/",
+      "duration": 48.0,
+      "sha256": "d4aa616b433fd49f5620b96ad7a040c439cb2ca65fb0b64a6c417dfa2891367b"
+    },
+    {
+      "id": "fs-412171",
+      "kind": "siren",
+      "subtype": "air-raid",
+      "split": "tune",
+      "events": [
+        [
+          0.0,
+          122.45
+        ]
+      ],
+      "freesoundId": 412171,
+      "name": "Air Raid Siren Alarm",
+      "author": "Poligonstudio",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Poligonstudio/sounds/412171/",
+      "duration": 122.45,
+      "sha256": "dd0f3dfad6adf0b68163630a239f3fbb6df4964c309ff6114dc5c2b460fd0fd8"
+    },
+    {
+      "id": "fs-425173",
+      "kind": "bed",
+      "subtype": "thunderstorm",
+      "split": "tune",
+      "events": [],
+      "freesoundId": 425173,
+      "name": "Thunderstorm with heavy rain2.wav",
+      "author": "Audeption",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Audeption/sounds/425173/",
+      "duration": 59.9,
+      "sha256": "bd12ef6e66379bbec09d58f3b0a921522af02c9d3f0ed5c0721923cc1fb1f22f"
+    },
+    {
+      "id": "fs-433790",
+      "kind": "trap",
+      "subtype": "guitar-feedback",
+      "split": "tune",
+      "events": [],
+      "freesoundId": 433790,
+      "name": "Electric guitar 6 layer feedback",
+      "author": "oymaldonado",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://freesound.org/people/oymaldonado/sounds/433790/",
+      "duration": 72.76,
+      "sha256": "7faa6a915378587c42e39e83b3bc146512d2a1f36bc8679fea3637ba272cdcb6"
+    },
+    {
+      "id": "fs-434419",
+      "kind": "siren",
+      "subtype": "air-raid",
+      "split": "tune",
+      "events": [
+        [
+          0.0,
+          83.94
+        ]
+      ],
+      "freesoundId": 434419,
+      "name": "Sirene und Kirchenglocken Eschelbronn 2018_07_07.mp3",
+      "author": "Agim",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Agim/sounds/434419/",
+      "duration": 83.94,
+      "sha256": "3b90b802bfaa46d5c272943815d4a20dbba8554da6f7e85c523df969e67a181c"
+    },
+    {
+      "id": "fs-441089",
+      "kind": "siren",
+      "subtype": "air-raid",
+      "split": "tune",
+      "events": [
+        [
+          0.0,
+          64.0
+        ]
+      ],
+      "freesoundId": 441089,
+      "name": "Nuclear alarm of Tihange (Liège, Belgium)",
+      "author": "Chepa420",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Chepa420/sounds/441089/",
+      "duration": 64.0,
+      "sha256": "8df8d3e1106998ff7f36db12a001540851f26f3bf26d2b7e2d883a5d894af523"
+    },
+    {
+      "id": "fs-452836",
+      "kind": "siren",
+      "subtype": "air-raid",
+      "split": "tune",
+      "events": [
+        [
+          0.0,
+          240.72
+        ]
+      ],
+      "freesoundId": 452836,
+      "name": "siren test, On Koblizna Street in Brno",
+      "author": "ALEFF-ATMOS",
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "url": "https://freesound.org/people/ALEFF-ATMOS/sounds/452836/",
+      "duration": 240.72,
+      "sha256": "8628c2ff0ad7cdc430385baa081c7146ec7136b128c62ef20bc51c47dd289a05"
+    },
+    {
+      "id": "fs-464465",
+      "kind": "trap",
+      "subtype": "wind",
+      "split": "tune",
+      "events": [],
+      "freesoundId": 464465,
+      "name": "20190323.howling.wind.015.wav",
+      "author": "dobroide",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://freesound.org/people/dobroide/sounds/464465/",
+      "duration": 61.86,
+      "sha256": "8b0b14289c56b0fbcdda4a5ecd255ff4b60d695b15be4a619a6b47044899913e"
+    },
+    {
+      "id": "fs-500646",
+      "kind": "trap",
+      "subtype": "wolf",
+      "split": "tune",
+      "events": [],
+      "freesoundId": 500646,
+      "name": "Cooper Creek 20160313_014852 solitary wolf howl very clear.wav",
+      "author": "betchkal",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/betchkal/sounds/500646/",
+      "duration": 55.37,
+      "sha256": "e2d2eb3f8d16d2b34b8beb8a66ca14bdd5cde9c4fa039d0924578346fddd0c19"
+    },
+    {
+      "id": "fs-515695",
+      "kind": "siren",
+      "subtype": "tornado",
+      "split": "tune",
+      "events": [
+        [
+          0.0,
+          284.89
+        ]
+      ],
+      "freesoundId": 515695,
+      "name": "Tornado Sirens - Tulsa",
+      "author": "Filmscore",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Filmscore/sounds/515695/",
+      "duration": 284.89,
+      "sha256": "166c7ad0ad98bfe8d5041f0e20cecdda2c6ab4181cdc91064fee742b06a3995e"
+    },
+    {
+      "id": "fs-52040",
+      "kind": "siren",
+      "subtype": "air-raid",
+      "split": "tune",
+      "events": [
+        [
+          0.0,
+          69.21
+        ]
+      ],
+      "freesoundId": 52040,
+      "name": "SIREN AIR RAID BIRDS.mp3",
+      "author": "stifa10",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/stifa10/sounds/52040/",
+      "duration": 69.21,
+      "sha256": "36cdceeaa1d44d81d830d0c3c8480ebf2a79562714f25ab881e9022ef3e43a53"
+    },
+    {
+      "id": "fs-533588",
+      "kind": "siren",
+      "subtype": "air-raid",
+      "split": "tune",
+      "events": [
+        [
+          0.0,
+          79.32
+        ]
+      ],
+      "freesoundId": 533588,
+      "name": "Siren warning: NBC Alarm (Nuclear - Biological - Chemical threat)",
+      "author": "Breviceps",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Breviceps/sounds/533588/",
+      "duration": 79.32,
+      "sha256": "a6c0cf68010879d001d47a0456d904d97211d444bec1ce3de18189f43c678a00"
+    },
+    {
+      "id": "fs-535784",
+      "kind": "siren",
+      "subtype": "air-raid",
+      "split": "holdout",
+      "events": [
+        [
+          0.0,
+          183.38
+        ]
+      ],
+      "freesoundId": 535784,
+      "name": "2020 Shenzhen city air raid siren.wav",
+      "author": "bodawei",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/bodawei/sounds/535784/",
+      "duration": 183.38,
+      "sha256": "22895151055b7039ea6a69d80a042889f8e12754d8d55c1148ccac9f3ab47901"
+    },
+    {
+      "id": "fs-56555",
+      "kind": "siren",
+      "subtype": "israeli-alert",
+      "split": "tune",
+      "events": [
+        [
+          0.0,
+          8.57
+        ]
+      ],
+      "freesoundId": 56555,
+      "name": "Sderot - code red.wav",
+      "author": "jobro",
+      "license": "http://creativecommons.org/licenses/by/3.0/",
+      "url": "https://freesound.org/people/jobro/sounds/56555/",
+      "duration": 8.57,
+      "sha256": "d988de1a48d69192a69f50cb1b9f38134fcd4cb7b6fbee433a3d436c4f705ed5",
+      "knownMiss": true
+    },
+    {
+      "id": "fs-57808",
+      "kind": "siren",
+      "subtype": "air-raid",
+      "split": "tune",
+      "events": [
+        [
+          0.0,
+          118.51
+        ]
+      ],
+      "freesoundId": 57808,
+      "name": "carterattack.mp3",
+      "author": "guitarguy1985",
+      "license": "http://creativecommons.org/licenses/by/3.0/",
+      "url": "https://freesound.org/people/guitarguy1985/sounds/57808/",
+      "duration": 118.51,
+      "sha256": "40e53235361de552a67a20085b4a2807b8bb07c3f4e4678bd774968525567f77"
+    },
+    {
+      "id": "fs-591232",
+      "kind": "siren",
+      "subtype": "air-raid",
+      "split": "tune",
+      "events": [
+        [
+          0.0,
+          277.59
+        ]
+      ],
+      "freesoundId": 591232,
+      "name": "Civil Defense Tornado Sirens and Dogs Howl",
+      "author": "PostProdDog",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/PostProdDog/sounds/591232/",
+      "duration": 277.59,
+      "sha256": "134086686d02ddfa9e455476a24779ff183b77b71eb0899eae9306e41268d3d1"
+    },
+    {
+      "id": "fs-621845",
+      "kind": "bed",
+      "subtype": "music",
+      "split": "tune",
+      "events": [],
+      "freesoundId": 621845,
+      "name": "Orchestral Score - Violas.wav",
+      "author": "WelvynZPorterSamples",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/WelvynZPorterSamples/sounds/621845/",
+      "duration": 97.43,
+      "sha256": "744b7742ee7b7631a18c07234e230920145e0593707485841c5bf70020a1e8b0"
+    },
+    {
+      "id": "fs-676589",
+      "kind": "siren",
+      "subtype": "air-raid",
+      "split": "tune",
+      "events": [
+        [
+          0.0,
+          115.71
+        ]
+      ],
+      "freesoundId": 676589,
+      "name": "Air raid siren in Kyiv",
+      "author": "Romaner66",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://freesound.org/people/Romaner66/sounds/676589/",
+      "duration": 115.71,
+      "sha256": "8eb8e1331b767c2cef88b5d445f219290d55b33d6382a555253cf3fbe0c8ffab"
+    },
+    {
+      "id": "fs-678964",
+      "kind": "trap",
+      "subtype": "kettle",
+      "split": "tune",
+      "events": [],
+      "freesoundId": 678964,
+      "name": "Kettle whistling boiling steam",
+      "author": "mycompasstv",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/mycompasstv/sounds/678964/",
+      "duration": 80.15,
+      "sha256": "d9f09a0c9afc8e0cc5612d62ee102ec0a233f605c784a64b7586838fa390f1d4"
+    },
+    {
+      "id": "fs-691975",
+      "kind": "bed",
+      "subtype": "crowd",
+      "split": "tune",
+      "events": [],
+      "freesoundId": 691975,
+      "name": "Crowd and field noise before and during homerun hit at MLB baseball stadium",
+      "author": "bmadore",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/bmadore/sounds/691975/",
+      "duration": 61.32,
+      "sha256": "ddb685d4d7d452d44faee7cca8bd185f41ef9e6118a2389e435e6f6a69a6d7bf"
+    },
+    {
+      "id": "fs-723607",
+      "kind": "bed",
+      "subtype": "street",
+      "split": "holdout",
+      "events": [],
+      "freesoundId": 723607,
+      "name": "Ciudad de Mexico DF Colonia Roma Busy Street traffic urban city ambience Ed Larez VSNR",
+      "author": "visionear",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/visionear/sounds/723607/",
+      "duration": 87.84,
+      "sha256": "8366a3bc557cef4578ff8892ebd0dcab4dad3ff9f9b3349a8931f832e129577a"
+    },
+    {
+      "id": "fs-784221",
+      "kind": "siren",
+      "subtype": "air-raid",
+      "split": "tune",
+      "events": [
+        [
+          0.0,
+          76.0
+        ]
+      ],
+      "freesoundId": 784221,
+      "name": "AMBWar_Siren Air Raid Ukraine War_KVV AUDIO_FREE",
+      "author": "KVV_Audio",
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "url": "https://freesound.org/people/KVV_Audio/sounds/784221/",
+      "duration": 76.0,
+      "sha256": "8dbd65fbe75d3abce49843b6a8b9f9003377fe7a680963cf7d1d3cd5f1087b7a"
+    },
+    {
+      "id": "fs-784793",
+      "kind": "bed",
+      "subtype": "street",
+      "split": "tune",
+      "events": [],
+      "freesoundId": 784793,
+      "name": "AMBTraf_Traffic City Evening Binaural 01_KVV AUDIO_FREE",
+      "author": "KVV_Audio",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://freesound.org/people/KVV_Audio/sounds/784793/",
+      "duration": 60.59,
+      "sha256": "ed4677a4474a8a94c977557f34d50fdb7eb9fa98f9b1d83fd617cb8be80f0b7e"
+    },
+    {
+      "id": "fs-804911",
+      "kind": "siren",
+      "subtype": "israeli-synth",
+      "split": "tune",
+      "events": [
+        [
+          0.0,
+          88.96
+        ]
+      ],
+      "freesoundId": 804911,
+      "name": "Hormann ECN sirens Israel attack synth",
+      "author": "deleted_user_17319617",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/deleted_user_17319617/sounds/804911/",
+      "duration": 88.96,
+      "sha256": "c3d19f8e6db1166831bfd227240faac81183cb3b3ab3841e5a67c6a6cb6145f3"
+    },
+    {
+      "id": "fs-813503",
+      "kind": "siren",
+      "subtype": "air-raid",
+      "split": "tune",
+      "events": [
+        [
+          0.0,
+          109.62
+        ]
+      ],
+      "freesoundId": 813503,
+      "name": "Civil Defense Siren",
+      "author": "PortableRecorder",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/PortableRecorder/sounds/813503/",
+      "duration": 109.62,
+      "sha256": "edd5a43525550daedfc94a896c78d61875883e39b39634fcc56c4f4103e943ce"
+    },
+    {
+      "id": "fs-819369",
+      "kind": "trap",
+      "subtype": "fire-engine",
+      "split": "holdout",
+      "events": [],
+      "freesoundId": 819369,
+      "name": "Fire Truck Siren",
+      "author": "sapperlapje",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/sapperlapje/sounds/819369/",
+      "duration": 30.22,
+      "sha256": "0fa9d66db2aaff5fc44cfa0550284add7bf1fe7544ddbd3b8a72ff9d0edc76a7"
+    },
+    {
+      "id": "fs-825480",
+      "kind": "siren",
+      "subtype": "tornado",
+      "split": "tune",
+      "events": [
+        [
+          0.0,
+          140.72
+        ]
+      ],
+      "freesoundId": 825480,
+      "name": "Tornado Siren Test",
+      "author": "Filmscore",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Filmscore/sounds/825480/",
+      "duration": 140.72,
+      "sha256": "7e3f167176eae495b6149752d320bd3a2a08792d21a3db521a5d36dc6e76467e"
+    },
+    {
+      "id": "fs-829453",
+      "kind": "bed",
+      "subtype": "crowd",
+      "split": "tune",
+      "events": [],
+      "freesoundId": 829453,
+      "name": "CRWDReac-SOCCER_Millerntor Stadium Crowd Reaction Excited 01_PHILIPP FEIT_FCSP 29.546_Sound Of Sankt Pauli",
+      "author": "itmightgetloud",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/itmightgetloud/sounds/829453/",
+      "duration": 63.07,
+      "sha256": "71acd26f6bccdacb1c30d4cb299ff400917dec2856adc3c9414a8609d04acfdc"
+    },
+    {
+      "id": "fs-847488",
+      "kind": "siren",
+      "subtype": "air-raid",
+      "split": "tune",
+      "events": [
+        [
+          0.0,
+          97.03
+        ]
+      ],
+      "freesoundId": 847488,
+      "name": "Air Raid Siren - Blitz",
+      "author": "Planish",
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "url": "https://freesound.org/people/Planish/sounds/847488/",
+      "duration": 97.03,
+      "sha256": "16f59b093ba99021635f73657e3a94bdf436210f09656284d59aaabac33d53e2"
+    },
+    {
+      "id": "fs-879283",
+      "kind": "bed",
+      "subtype": "explosion",
+      "split": "holdout",
+      "events": [],
+      "freesoundId": 879283,
+      "name": "Distant Explosion",
+      "author": "Qvantor",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Qvantor/sounds/879283/",
+      "duration": 11.19,
+      "sha256": "229d74db95d4cda928b1afd74239de48b5a3eee2ed295855a5336288aead53b1"
+    },
+    {
+      "id": "fs-882916",
+      "kind": "trap",
+      "subtype": "police",
+      "split": "tune",
+      "events": [],
+      "freesoundId": 882916,
+      "name": "Police Siren Yelp",
+      "author": "Qvantor",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Qvantor/sounds/882916/",
+      "duration": 6.31,
+      "sha256": "b6a7506184beb0885006f8091dcdc5f43b38709bd111b028bbddecdfaf9b9a47"
+    },
+    {
+      "id": "fs-883007",
+      "kind": "trap",
+      "subtype": "ambulance",
+      "split": "tune",
+      "events": [],
+      "freesoundId": 883007,
+      "name": "French private ambulance siren, three-tone 420/516/420 Hz, pass-by 90 km/h",
+      "author": "Easzy",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://freesound.org/people/Easzy/sounds/883007/",
+      "duration": 18.0,
+      "sha256": "9ced87984cc841a93c7ddebbe3ee25e2cf9a850ab7a01c815ab20bb3a4b7fb22"
+    },
+    {
+      "id": "fs-883011",
+      "kind": "trap",
+      "subtype": "police",
+      "split": "tune",
+      "events": [],
+      "freesoundId": 883011,
+      "name": "French police siren, two-tone 435/580 Hz, pass-by 90 km/h",
+      "author": "Easzy",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://freesound.org/people/Easzy/sounds/883011/",
+      "duration": 18.0,
+      "sha256": "c458713b4e9fe6c8da0ae1c7fd4d837f73c4aa3c1c3e8df1ac11ee596b9ac89a"
+    },
+    {
+      "id": "fs-94678",
+      "kind": "trap",
+      "subtype": "fog-horn",
+      "split": "tune",
+      "events": [],
+      "freesoundId": 94678,
+      "name": "Fog Horn.wav",
+      "author": "CGEffex",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://freesound.org/people/CGEffex/sounds/94678/",
+      "duration": 6.37,
+      "sha256": "5fe9e34cabbbd0c3cd489cd768204824dc6d8b279d81d4c392aad7aeaf4d136f"
+    }
+  ]
+}
