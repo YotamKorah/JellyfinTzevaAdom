@@ -4,7 +4,7 @@ A [Jellyfin](https://jellyfin.org) plugin that finds sirens in your media librar
 
 For many people, especially in Israel, a siren on screen is not a sound effect: it is a trigger. The plugin scans your movies and episodes ahead of time and finds every siren: civil-defense, police, ambulance and fire-engine. Each viewer can then choose to be **warned**, to have the **volume lowered**, or to have the siren **skipped**.
 
-> **Status: MVP (0.1).** Detection, the tag and alerts in the web app work and have been tested against Jellyfin 12.4. Other parts of the design are still to come; see [What works today](#what-works-today). The full design is in [docs/specification.md](docs/specification.md).
+> **Status: MVP (0.1).** Detection, the before-playback alerts (tag, web badge, poster badge) and alerts in the web app work and have been tested against Jellyfin 12.4. Other parts of the design are still to come; see [What works today](#what-works-today). The full design is in [docs/specification.md](docs/specification.md).
 
 ## What works today
 
@@ -12,10 +12,12 @@ For many people, especially in Israel, a siren on screen is not a sound effect: 
 |---|---|
 | One-click detector install (verified downloads) | ✅ |
 | Analysis of movies and episodes, nightly and when items are added | ✅ |
-| Tag on items with sirens | ✅ |
+| Tag on items with sirens, kept after metadata refreshes | ✅ |
+| Web app: badge with the siren times on item pages | ✅ |
+| TV and mobile apps: ⚠ badge on posters | ✅ (tested with the API, not yet on real devices) |
 | Web app: warning, lower volume or skip | ✅ (the Android app uses the same script but is untested) |
 | Admin page: status, settings, per-user alert settings | ✅ (English only) |
-| TV and mobile apps: alerts during playback, poster badge | ❌ planned |
+| TV and mobile apps: alerts during playback | ❌ planned |
 | Admin review (confirm, reject, add) | ❌ planned |
 | Hebrew interface | ⚠️ the web warnings only |
 
@@ -44,7 +46,7 @@ dotnet publish src/Jellyfin.Plugin.TzevaAdom -c Release -o out
 
 Copy `out/Jellyfin.Plugin.TzevaAdom.dll` into a folder such as `plugins/TzevaAdom_0.1.0.0/` in Jellyfin's config folder and restart Jellyfin. Releases are made by pushing a `v*` tag; the release workflow builds the zip and adds it to `manifest.json`.
 
-`tests/e2e/run.sh` tests the plugin end to end in a fresh Jellyfin container: install, detector, detection and the web-app alerts. See [tests/e2e/README.md](tests/e2e/README.md).
+`tests/e2e/run.sh` tests the plugin end to end in a fresh Jellyfin container: install, detector, detection, the tag, the poster badge and the web-app badge and alerts. See [tests/e2e/README.md](tests/e2e/README.md).
 
 `tools/DetectorProbe` runs the detector on a raw 16 kHz mono float file, to check a new platform or model version.
 

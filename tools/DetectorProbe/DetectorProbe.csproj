@@ -10,5 +10,6 @@
   <ItemGroup>
     <Compile Include="../../src/Jellyfin.Plugin.TzevaAdom/Detection/ISoundEventDetector.cs" />
     <Compile Include="../../src/Jellyfin.Plugin.TzevaAdom/Detection/LiteRtYamnetDetector.cs" />
+    <Compile Include="../../src/Jellyfin.Plugin.TzevaAdom/Analysis/SirenCategory.cs" />
   </ItemGroup>
 </Project>

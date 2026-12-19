@@ -1,4 +1,5 @@
-/* JellyfinTzevaAdom web client: warns before sirens, and optionally lowers the volume or skips them.
+/* JellyfinTzevaAdom web client: shows a badge with the siren times on item pages, warns before
+ * sirens during playback, and optionally lowers the volume or skips them.
  * Loaded into jellyfin-web by the plugin. Fails quietly if the page structure changes. */
 (function () {
     'use strict';
@@ -8,8 +9,10 @@
     var FADE = 0.5, PAD = 1.0;
     var he = /^he/i.test(document.documentElement.lang || navigator.language || '');
     var T = he
-        ? { soon: function (s) { return 'צבע אדום: סירנה בעוד ' + s + ' שניות'; }, now: 'צבע אדום: סירנה כעת', skipped: 'צבע אדום: סירנה דולגה', lowered: 'צבע אדום: עוצמת הקול הונמכה' }
-        : { soon: function (s) { return 'Siren in ' + s + ' s'; }, now: 'Siren now', skipped: 'Siren skipped', lowered: 'Siren: volume lowered' };
+        ? { soon: function (s) { return 'צבע אדום: סירנה בעוד ' + s + ' שניות'; }, now: 'צבע אדום: סירנה כעת', skipped: 'צבע אדום: סירנה דולגה', lowered: 'צבע אדום: עוצמת הקול הונמכה',
+            count: function (n) { return n === 1 ? '⚠ סירנה אחת: ' : '⚠ ' + n + ' סירנות: '; } }
+        : { soon: function (s) { return 'Siren in ' + s + ' s'; }, now: 'Siren now', skipped: 'Siren skipped', lowered: 'Siren: volume lowered',
+            count: function (n) { return '⚠ ' + n + (n === 1 ? ' siren: ' : ' sirens: '); } };
 
     var pref = null, prefFor = null;
     var itemId = null, events = [], eventsFor = null;
@@ -50,17 +53,83 @@
     function loadEvents(id) {
         var c = api();
         if (!c) { return; }
-        var userId = c.getCurrentUserId && c.getCurrentUserId();
-        if (userId !== prefFor) {
-            prefFor = userId;
-            c.getJSON(c.getUrl('TzevaAdom/Me')).then(function (p) { pref = p; }, function () { pref = null; });
-        }
+        loadPref(c);
         c.getJSON(c.getUrl('TzevaAdom/Items/' + id + '/Events')).then(function (ev) {
             if (itemId === id) { events = ev || []; eventsFor = id; }
         }, function () { events = []; });
     }
 
+    function loadPref(c) {
+        var userId = c.getCurrentUserId && c.getCurrentUserId();
+        if (userId && userId !== prefFor) {
+            prefFor = userId;
+            c.getJSON(c.getUrl('TzevaAdom/Me')).then(function (p) { pref = p; }, function () { pref = null; });
+        }
+    }
+
     function video() { return document.querySelector('video.htmlvideoplayer'); }
+
+    /* Badge on the item details page: "⚠ 3 sirens: 12:04, 47:30, 1:02:10". */
+    var badgeEvents = {};     // item id -> { at, events } (events null while loading)
+    var BADGE_TTL = 60000;
+
+    function clock(sec) {
+        sec = Math.floor(sec);
+        var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+        return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function detailsItemId() {
+        var m = /^#!?\/details\?(?:[^#]*&)?id=([0-9a-fA-F-]{32,36})/.exec(location.hash || '');
+        return m ? m[1].replace(/-/g, '').toLowerCase() : null;
+    }
+
+    function removeBadges(except) {
+        var old = document.querySelectorAll('.tzevaAdomBadge');
+        for (var i = 0; i < old.length; i++) { if (old[i] !== except) { old[i].parentNode.removeChild(old[i]); } }
+    }
+
+    function makeBadge(id, events) {
+        var b = document.createElement('div');
+        b.className = 'tzevaAdomBadge';
+        b.setAttribute('data-item', id);
+        b.setAttribute('dir', he ? 'rtl' : 'ltr');
+        b.style.cssText = 'display:inline-block;margin:0 0 .6em;padding:.3em .7em;border-radius:.3em;' +
+            'background:rgba(180,0,0,.88);color:#fff;font-weight:600';
+        b.appendChild(document.createTextNode(T.count(events.length)));
+        for (var i = 0; i < events.length; i++) {
+            if (i) { b.appendChild(document.createTextNode(', ')); }
+            var t = document.createElement('bdi');
+            t.setAttribute('dir', 'ltr');
+            t.textContent = clock(events[i].Start);
+            b.appendChild(t);
+        }
+        return b;
+    }
+
+    function badgeTick() {
+        var c = api(), id = detailsItemId();
+        var page = id && document.querySelector('.itemDetailPage:not(.hide)');
+        if (!c || !page) { removeBadges(null); return; }
+        loadPref(c);
+        if (pref && pref.Enabled === false) { removeBadges(null); return; }
+        var entry = badgeEvents[id];
+        if (!entry || (entry.events && Date.now() - entry.at > BADGE_TTL)) {
+            entry = badgeEvents[id] = { at: Date.now(), events: entry ? entry.events : null };
+            c.getJSON(c.getUrl('TzevaAdom/Items/' + id + '/Events')).then(function (ev) {
+                badgeEvents[id] = { at: Date.now(), events: ev || [] };
+            }, function () { badgeEvents[id] = { at: Date.now(), events: [] }; });
+        }
+        var host = page.querySelector('.infoWrapper');
+        if (!host || !entry.events || !entry.events.length) { removeBadges(null); return; }
+        var current = host.querySelector('.tzevaAdomBadge');
+        if (current && current.getAttribute('data-item') === id && current.getAttribute('data-count') === String(entry.events.length)) { removeBadges(current); return; }
+        var badge = makeBadge(id, entry.events);
+        badge.setAttribute('data-count', String(entry.events.length));
+        var after = host.querySelector('.itemMiscInfo-secondary') || host.querySelector('.itemMiscInfo-primary') || host.querySelector('.nameContainer');
+        if (after && after.parentNode === host) { host.insertBefore(badge, after.nextSibling); } else { host.appendChild(badge); }
+        removeBadges(badge);
+    }
 
     var box = null;
     function show(text) {
@@ -89,6 +158,7 @@
 
     function tick() {
         patch(api());
+        try { badgeTick(); } catch (e) { /* the badge is optional; never stop the playback alerts */ }
         var v = video();
         if (!v || !pref || !pref.Enabled || eventsFor !== itemId || !events.length) {
             if (!v && itemId) { reset(); }

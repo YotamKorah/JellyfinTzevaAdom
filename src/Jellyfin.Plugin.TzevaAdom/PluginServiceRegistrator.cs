@@ -6,6 +6,7 @@ using MediaBrowser.Common.Configuration;
 using MediaBrowser.Controller;
 using MediaBrowser.Controller.Plugins;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Jellyfin.Plugin.TzevaAdom;
@@ -17,9 +18,18 @@ public class PluginServiceRegistrator : IPluginServiceRegistrator
     {
         serviceCollection.AddSingleton<DetectorManager>();
         serviceCollection.AddSingleton(sp => new ResultStore(Path.Combine(sp.GetRequiredService<IApplicationPaths>().DataPath, "tzevaadom")));
+        serviceCollection.AddSingleton<TagService>();
+        serviceCollection.AddHostedService(sp => sp.GetRequiredService<TagService>());
         serviceCollection.AddSingleton<AnalysisService>();
         serviceCollection.AddSingleton<LibraryWatcher>();
         serviceCollection.AddHostedService(sp => sp.GetRequiredService<LibraryWatcher>());
         serviceCollection.AddTransient<IStartupFilter, ScriptInjectionStartupFilter>();
+        serviceCollection.AddSingleton<ImageTagFilter>();
+        serviceCollection.AddSingleton<PosterImageFilter>();
+        serviceCollection.Configure<MvcOptions>(options =>
+        {
+            options.Filters.AddService<ImageTagFilter>();
+            options.Filters.AddService<PosterImageFilter>();
+        });
     }
 }
