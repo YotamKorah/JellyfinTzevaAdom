@@ -81,6 +81,16 @@ internal static class PosterBadgeRules
         return marked;
     }
 
+    /// <summary>
+    /// Turns a lazy sequence of items into an array. Some endpoints return a LINQ query that builds
+    /// new DTOs each time it is enumerated, so marks made on one enumeration would be lost when the
+    /// response is written. Other values are returned as they are.
+    /// </summary>
+    internal static object? Materialize(object? value)
+        => value is IEnumerable<BaseItemDto> list and not ICollection<BaseItemDto> and not IReadOnlyCollection<BaseItemDto>
+            ? list.ToArray()
+            : value;
+
     internal static bool HasSirens(ResultStore store, Guid itemId)
         => Plugin.Instance?.Configuration.PosterBadgeEnabled == true && store.Get(itemId) is { Events.Count: > 0 };
 }
@@ -104,6 +114,7 @@ public sealed class ImageTagFilter : IAsyncResultFilter
             if (context.Result is ObjectResult { Value: not null } result
                 && PosterBadgeRules.IsNativeClient(context.HttpContext.User.FindFirst("Jellyfin-Client")?.Value))
             {
+                result.Value = PosterBadgeRules.Materialize(result.Value);
                 PosterBadgeRules.MarkImageTags(result.Value, id => PosterBadgeRules.HasSirens(_store, id));
             }
         }

@@ -59,17 +59,8 @@ public sealed class TagService : IHostedService
     }
 
     /// <summary>Adds or removes the siren tag so it matches the stored result.</summary>
-    public async Task ApplyAsync(BaseItem item, ItemResult? result, CancellationToken cancellationToken)
-    {
-        var tags = ComputeTags(item.Tags, Wants(result), Config.TagText, ReadAppliedTag());
-        if (tags is null)
-        {
-            return;
-        }
-
-        item.Tags = tags;
-        await item.UpdateToRepositoryAsync(ItemUpdateType.MetadataEdit, cancellationToken).ConfigureAwait(false);
-    }
+    public Task ApplyAsync(BaseItem item, ItemResult? result, CancellationToken cancellationToken)
+        => ApplyAsync(item, Wants(result), Config.TagText, ReadAppliedTag(), cancellationToken);
 
     /// <summary>Brings the tag of every analysed item in step with the current settings.</summary>
     public async Task ReconcileAllAsync(CancellationToken cancellationToken)
@@ -77,19 +68,41 @@ public sealed class TagService : IHostedService
         await _reconcileLock.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
         {
+            // Read the settings once: a settings change during this pass gets its own pass, which
+            // must start from the tag text this pass actually put on the items.
+            var tag = Config.TagText;
+            var previousTag = ReadAppliedTag();
             var changed = 0;
+            var failed = 0;
             foreach (var result in _store.All())
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var item = _libraryManager.GetItemById(result.ItemId);
-                if (item is not null && ComputeTags(item.Tags, Wants(result), Config.TagText, ReadAppliedTag()) is not null)
+                if (item is null)
                 {
-                    await ApplyAsync(item, result, cancellationToken).ConfigureAwait(false);
-                    changed++;
+                    continue;
+                }
+
+                try
+                {
+                    if (await ApplyAsync(item, Wants(result), tag, previousTag, cancellationToken).ConfigureAwait(false))
+                    {
+                        changed++;
+                    }
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException)
+                {
+                    failed++;
+                    _logger.LogWarning(ex, "TzevaAdom could not update the siren tag on {Name}", item.Name);
                 }
             }
 
-            WriteAppliedTag(Config.TagText);
+            // Keep the old tag text while any item may still carry it, so the next pass removes it.
+            if (failed == 0)
+            {
+                WriteAppliedTag(tag);
+            }
+
             if (changed > 0)
             {
                 _logger.LogInformation("TzevaAdom updated the siren tag on {Count} item(s)", changed);
@@ -133,6 +146,20 @@ public sealed class TagService : IHostedService
         }
 
         return changed ? tags.ToArray() : null;
+    }
+
+    /// <returns>True when the item's tags were changed.</returns>
+    private static async Task<bool> ApplyAsync(BaseItem item, bool want, string tag, string? previousTag, CancellationToken cancellationToken)
+    {
+        var tags = ComputeTags(item.Tags, want, tag, previousTag);
+        if (tags is null)
+        {
+            return false;
+        }
+
+        item.Tags = tags;
+        await item.UpdateToRepositoryAsync(ItemUpdateType.MetadataEdit, cancellationToken).ConfigureAwait(false);
+        return true;
     }
 
     private static bool Wants(ItemResult? result) => Config.TagEnabled && result is { Events.Count: > 0 };

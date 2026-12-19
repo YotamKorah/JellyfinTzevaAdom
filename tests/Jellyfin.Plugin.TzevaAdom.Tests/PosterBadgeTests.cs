@@ -73,6 +73,26 @@ public class PosterBadgeTests
     }
 
     [Fact]
+    public void MarksLazySequencesOnceMaterialized()
+    {
+        // A LINQ query builds new DTOs on every enumeration; marks only survive on a materialized copy.
+        var lazy = new[] { WithSirens, Without }.Select(id => Dto(id));
+        var value = PosterBadgeRules.Materialize(lazy);
+        Assert.IsType<BaseItemDto[]>(value);
+        Assert.Equal(1, PosterBadgeRules.MarkImageTags(value, HasSirens));
+        Assert.True(PosterBadgeRules.IsMarked(((BaseItemDto[])value)[0].ImageTags![ImageType.Primary]));
+    }
+
+    [Fact]
+    public void LeavesMaterializedValuesAsTheyAre()
+    {
+        var items = new[] { Dto(WithSirens) };
+        Assert.Same(items, PosterBadgeRules.Materialize(items));
+        Assert.Equal("text", PosterBadgeRules.Materialize("text"));
+        Assert.Null(PosterBadgeRules.Materialize(null));
+    }
+
+    [Fact]
     public void IgnoresOtherResponses()
     {
         Assert.Equal(0, PosterBadgeRules.MarkImageTags("text", HasSirens));
